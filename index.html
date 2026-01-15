@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Orange Jasmine Monograph</title>
+    <style>
+        :root { --ivory: #fdfbf7; --moss: #3a5a40; --gold: #b8860b; --text: #2d2d2d; }
+        body { margin: 0; font-family: 'Georgia', serif; background: var(--ivory); color: var(--text); line-height: 1.8; }
+        
+        /* Navigation */
+        nav { position: fixed; width: 100%; top: 0; background: rgba(255,255,255,0.95); display: flex; justify-content: space-around; padding: 25px 0; z-index: 1000; border-bottom: 1px solid #eee; }
+        nav span { cursor: pointer; text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; font-weight: bold; color: var(--moss); transition: 0.3s; }
+        nav span:hover { color: var(--gold); }
+
+        .wrapper { max-width: 1100px; margin: 120px auto; padding: 40px; }
+        .tab-content { display: none; animation: fadeUp 0.8s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+        /* Style Components */
+        h1 { font-size: 4rem; font-weight: 300; text-align: center; color: var(--moss); margin-bottom: 0; }
+        .divider { width: 100px; height: 1px; background: var(--gold); margin: 20px auto 60px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-top: 40px; }
+        .card { background: white; padding: 30px; border: 1px solid #f0f0f0; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .quote { font-style: italic; font-size: 1.5rem; text-align: center; margin: 60px 0; color: #555; }
+        
+        /* Interactive Meter */
+        .scent-box { background: var(--moss); color: white; padding: 40px; border-radius: 4px; margin-top: 50px; }
+        #fill-bar { height: 4px; background: var(--gold); width: 0%; transition: width 1.5s ease-in-out; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span onclick="openTab('history')">Monograph</span>
+        <span onclick="openTab('horticulture')">Horticulture</span>
+        <span onclick="openTab('design')">Landscape Design</span>
+        <span onclick="openTab('sensory')">Sensory Lab</span>
+    </nav>
+
+    <div class="wrapper">
+        <section id="history" class="tab-content active">
+            <h1>Murraya Paniculata</h1>
+            <div class="divider"></div>
+            <p class="quote">"A scent that carries the weight of a thousand blossoms on a summer breeze."</p>
+            <h2>Botanical Classification</h2>
+            <p>Orange Jasmine, though visually resembling citrus, belongs to the Rutaceae family. Native to South Asia and Australia, it has been cultivated for centuries as a "Scholar’s Plant" in East Asia, symbolizing refinement and persistent beauty. Its evergreen nature and white, star-shaped blossoms provide a year-round visual anchor for any estate garden.</p>
+            
+            <div class="grid-3">
+                <div class="card"><h3>Phyllotaxy</h3><p>Compound leaves with 3 to 9 leaflets. Glossy, dark green, and incredibly dense.</p></div>
+                <div class="card"><h3>Inflorescence</h3><p>Cymes of bell-shaped flowers blooming primarily from spring to late autumn.</p></div>
+                <div class="card"><h3>Fruitology</h3><p>Small, oval berries that turn from vibrant orange to deep crimson upon ripening.</p></div>
+            </div>
+        </section>
+
+        <section id="horticulture" class="tab-content">
+            <h1>Master Cultivation</h1>
+            <div class="divider"></div>
+            <h2>Environmental Precision</h2>
+            <p>To achieve the "Perfect Bloom," one must master the balance of light and humidity. Orange Jasmine requires at least 6 hours of filtered sunlight. It is drought-tolerant once established but demands high humidity for maximum oil production in its flowers.</p>
+            
+            <h3>Seasonal Maintenance Checklist</h3>
+            <ul>
+                <li><strong>Spring:</strong> Hard pruning to shape the canopy. Apply slow-release organic nitrogen.</li>
+                <li><strong>Summer:</strong> Monitor for Whiteflies. Mist foliage during dry spells to prevent spider mites.</li>
+                <li><strong>Autumn:</strong> Reduce watering as growth slows. Harvest seeds from crimson berries.</li>
+                <li><strong>Winter:</strong> Protection from frost. The plant will survive to 25°F but prefers warmth.</li>
+            </ul>
+        </section>
+
+        <section id="design" class="tab-content">
+            <h1>Landscape Architecture</h1>
+            <div class="divider"></div>
+            <p>In high-end garden design, Orange Jasmine serves three primary functions:</p>
+            <ol>
+                <li><strong>The Sensory Screen:</strong> Used as a 6-foot hedge to block noise and release scent.</li>
+                <li><strong>Topiary Standards:</strong> Training the plant into "Lollipops" for formal entryways.</li>
+                <li><strong>Bonsai Subject:</strong> Its hardy wood and small leaves make it a favorite for penjing artists.</li>
+            </ol>
+        </section>
+
+        <section id="sensory" class="tab-content">
+            <h1>The Sensory Lab</h1>
+            <div class="divider"></div>
+            <div class="scent-box">
+                <h3>Vapor Pressure vs. Aroma Intensity</h3>
+                <p>The essential oils (Indole and Methyl Anthranilate) peak at specific temperatures.</p>
+                <button onclick="simulate(20)">Cool Morning (65°F)</button>
+                <button onclick="simulate(95)">Warm Night (85°F)</button>
+                <div id="fill-bar"></div>
+                <p id="feedback">Select atmospheric condition...</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function openTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+        function simulate(p) {
+            document.getElementById('fill-bar').style.width = p + '%';
+            document.getElementById('feedback').innerText = p > 50 ? "RESULT: Heavy, Narcotic Floral Notes - Scent reaches 50ft radius." : "RESULT: Fresh, Green, Citrus Undertones - Subtle fragrance.";
+        }
+    </script>
+</body>
+</html>
